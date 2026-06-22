@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Candidate Roster | TalentCore AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(192, 193, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .high-match-glow {
+            box-shadow: 0 0 20px rgba(73, 75, 214, 0.15);
+            border: 1px solid rgba(192, 193, 255, 0.5);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(144, 143, 160, 0.2);
+            border-radius: 10px;
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 3s infinite ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#0b1326",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary-fixed": "#f0dbff",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "outline": "#908fa0",
+                        "surface-tint": "#c0c1ff",
+                        "tertiary": "#4cd7f6",
+                        "surface-container": "#171f33",
+                        "inverse-primary": "#494bd6",
+                        "surface-bright": "#31394d",
+                        "inverse-surface": "#dae2fd",
+                        "primary-fixed": "#e1e0ff",
+                        "background": "#0b1326",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#d6a9ff",
+                        "inverse-on-surface": "#283044",
+                        "on-primary-container": "#0d0096",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-high": "#222a3d",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#003640",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "surface-variant": "#2d3449",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-primary": "#1000a9",
+                        "primary": "#c0c1ff",
+                        "on-secondary-fixed": "#2c0051",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary-fixed": "#001f26",
+                        "on-tertiary-container": "#002f38",
+                        "secondary-container": "#6f00be",
+                        "primary-container": "#8083ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-secondary": "#490080",
+                        "surface-dim": "#0b1326",
+                        "outline-variant": "#464554",
+                        "on-surface": "#dae2fd",
+                        "secondary": "#ddb7ff",
+                        "tertiary-container": "#009eb9",
+                        "tertiary-fixed": "#acedff",
+                        "on-background": "#dae2fd",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "on-primary-fixed": "#07006c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max-width": "1440px",
+                        "margin-desktop": "40px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Outfit"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Outfit"],
+                        "display-lg-mobile": ["Outfit"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30 min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 dark:bg-surface/60 backdrop-blur-xl border-b border-white/20 shadow-[0_0_20px_rgba(73,75,214,0.15)] flex justify-between items-center px-4 md:px-margin-desktop h-16">
+<div class="flex items-center gap-3">
+<h1 class="font-display-lg text-[24px] md:text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-tertiary">TalentCore AI</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-on-surface font-label-md text-label-md hover:opacity-80 transition-opacity active:scale-95" href="#">Dashboard</a>
+<a class="text-primary font-label-md text-label-md hover:opacity-80 transition-opacity active:scale-95 border-b-2 border-primary pb-1" href="#">Candidates</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:opacity-80 transition-opacity active:scale-95" href="#">Search</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:opacity-80 transition-opacity active:scale-95" href="#">Jobs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 active:scale-95 transition-transform" data-icon="notifications">notifications</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive for a technology firm. The lighting is dramatic and cinematic, with cool blue tones and a soft focus background of a modern office. The style is crisp, high-resolution photography with an elite, high-end enterprise aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTWd1DQrA1cjZC5Hmjh6qmRhWDRu_tCPw8vm-Z1Etcw8SpcgM0WtwTdZc_3533Ahp0_p0ar5s7C1seLRzs16Og9VuuYCKjuOn0VH4CJ3TjHSuxMckwJPHbytTwfrc0AtjBS8wVcIDlhMd-BxFTsKWhVlKSYj0wzfKFu2evpIdVdSTo8A5p_eUcsY4awG48o_6TrYObe3ycT6olk1KwMHfidj9r_vekDr7k_3UjbTMgVAs3aCbuWeq5Zz9qZFvfv5moZfNmafm-QQ5"/>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-24 pb-24 md:pb-8 px-4 md:px-margin-desktop max-w-container-max-width mx-auto w-full">
+<!-- Dashboard Header & Search -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Candidate Roster</h2>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">Analyzing 1,248 potential matches for your open roles.</p>
+</div>
+<!-- Filters Bar -->
+<div class="flex flex-wrap gap-3 p-1.5 bg-surface-container rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-high rounded-lg cursor-pointer hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="equalizer">equalizer</span>
+<span class="font-label-md text-label-md text-on-surface">Score: >90%</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-high rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px] text-tertiary" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface">Exp: 5+ Years</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-high rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="location_on">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">San Francisco, CA</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:opacity-90 active:scale-95 transition-all">
+                    Apply Filters
+                </button>
+</div>
+</div>
+<!-- Scrollable Candidate Roster -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Candidate Card 1 (High Match) -->
+<div class="glass-card high-match-glow rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3">
+<div class="bg-secondary-container/30 text-secondary px-2 py-1 rounded-full text-[10px] font-bold tracking-widest flex items-center gap-1 uppercase">
+<span class="w-1 h-1 bg-secondary rounded-full animate-pulse"></span> Elite
+                    </div>
+</div>
+<div class="flex items-start gap-4 mb-5">
+<div class="w-16 h-16 rounded-xl overflow-hidden border-2 border-primary-container shadow-lg shrink-0">
+<img class="w-full h-full object-cover" data-alt="A portrait of Sarah Jenkins, a professional woman in her early 30s with a confident expression. She is in a minimalist studio setting with soft indigo lighting that complements the dark mode UI. The photo is high-quality, professional, and has a sleek, modern tech industry feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfsgDzYy7-mQbLpfkGnSIGp7xlUmYnCjXYV-EqIyHkmtonIlWeYcUnpZjS7uoBIKpGk4OcEOLhx4rKFp4hVdkB_gQdGw09Ox36e9O7DujVHGdsHg98va5VUg6uR_mVIFlehPPXYO2yBuzWOmJ_MCkHF4tibj8DGIZm6ee2Ese62Zw7ydCqIZHxecsDffpRYL7_FEjX8aKRkRhuEUsZeOgK86lDBj1f_IAagNis1FMd96n-mdLVDYKLthzeu0etoaR-18uyCGxwydhI"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Sarah Jenkins</h3>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider mt-0.5">Lead Frontend Dev</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-primary font-display-lg text-[28px] font-bold">94%</span>
+<span class="font-label-md text-label-md text-primary opacity-80">Match Score</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-4 border border-white/5 mb-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md text-primary uppercase">AI Insight</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                        Exhibits exceptional mastery of reactive architecture and design systems. Perfectly aligns with the project's scale and high-performance requirements for the next-gen platform.
+                    </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-grow bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg active:scale-95 transition-transform hover:shadow-lg hover:shadow-primary/20">View Full Profile</button>
+<button class="w-11 h-11 border border-outline-variant/30 flex items-center justify-center rounded-lg hover:bg-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+<!-- Candidate Card 2 -->
+<div class="glass-card rounded-xl p-6 group">
+<div class="flex items-start gap-4 mb-5">
+<div class="w-16 h-16 rounded-xl overflow-hidden border border-outline-variant/30 shrink-0">
+<img class="w-full h-full object-cover" data-alt="A portrait of Marcus Chen, a professional male software engineer in a high-tech environment. The lighting is dramatic, using a palette of deep slates and violet highlights. The aesthetic is clean and modern, suitable for a premium enterprise HR software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxmrvwhBBYfwwzB5qJJub-sSZi51Jo9RI00Renmrqs7ROg5a5ze2VP5SYXA7XP-odaDxFTMuZ-CH6VkKCimM6c3eoIjiGPQLborCnccNFfgvvWTwOAn0Zc2Bfl8jmMyaM3D6NUNxkETD_m_UmVv5pqoF-mSyMvTC6wPo8tunN9pC9G8CuITYNmoA9f-eOQcubFvXEJduLK5BtRzgigfrY5b4MXcNqOoLtoH9H6AMqqfp1LH7MjF5B6-uNJEB7CotAh-4dJL9dwAKuO"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Marcus Chen</h3>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider mt-0.5">Senior UI Engineer</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-secondary font-display-lg text-[28px] font-bold">88%</span>
+<span class="font-label-md text-label-md text-secondary opacity-80">Match Score</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-4 border border-white/5 mb-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md text-secondary uppercase">AI Insight</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                        Demonstrates deep expertise in CSS-in-JS and accessibility standards. Previous experience at Fortune 500 companies suggests a strong cultural fit for enterprise velocity.
+                    </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-grow bg-surface-variant text-on-surface font-label-md text-label-md py-2.5 rounded-lg active:scale-95 transition-transform hover:bg-primary-container hover:text-on-primary-container">View Full Profile</button>
+<button class="w-11 h-11 border border-outline-variant/30 flex items-center justify-center rounded-lg hover:bg-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+<!-- Candidate Card 3 -->
+<div class="glass-card rounded-xl p-6 group">
+<div class="flex items-start gap-4 mb-5">
+<div class="w-16 h-16 rounded-xl overflow-hidden border border-outline-variant/30 shrink-0">
+<img class="w-full h-full object-cover" data-alt="A portrait of Elena Rodriguez, a skilled UX specialist in a creative workspace. The background features blurred architectural sketches and warm amber lights against a dark slate room. The image conveys intelligence and creativity, rendered in high-end photographic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUq2QSGFQIE89ZbBeb_iMmSmPh3dFnb4oPtm8N4K-VAl4T7qlLmrNJ5a3XARUz0mrEqmHtWX9qjTIeEUQNjbDIE0ypxb8oaK4tul5I0-vbzg4bIqt-9weDHqx3C-RAewO4en0iaI7KnzDJ-LbAetT9KHsDCGhf-CLL05CDsAhcaHg3efjfGjLTEhtFJtrXvSBtqa10_sGvbcbByPlf6vsf7Z5WaZHkOVcd31crlMgxUcJZZAMWB7iCjEoVVeDK_RUEiBHAHXnmV1Bz"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Elena Rodriguez</h3>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider mt-0.5">Frontend Architect</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-secondary font-display-lg text-[28px] font-bold">86%</span>
+<span class="font-label-md text-label-md text-secondary opacity-80">Match Score</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-4 border border-white/5 mb-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md text-secondary uppercase">AI Insight</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                        Highly collaborative architectural approach with a focus on component library modularity. Exceptional track record in reducing technical debt in legacy migrations.
+                    </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-grow bg-surface-variant text-on-surface font-label-md text-label-md py-2.5 rounded-lg active:scale-95 transition-transform hover:bg-primary-container hover:text-on-primary-container">View Full Profile</button>
+<button class="w-11 h-11 border border-outline-variant/30 flex items-center justify-center rounded-lg hover:bg-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+<!-- Candidate Card 4 (Another High Match) -->
+<div class="glass-card high-match-glow rounded-xl p-6 group">
+<div class="absolute top-0 right-0 p-3">
+<div class="bg-primary-container/20 text-primary px-2 py-1 rounded-full text-[10px] font-bold tracking-widest flex items-center gap-1 uppercase">
+<span class="w-1 h-1 bg-primary rounded-full animate-pulse"></span> Top Pick
+                    </div>
+</div>
+<div class="flex items-start gap-4 mb-5">
+<div class="w-16 h-16 rounded-xl overflow-hidden border-2 border-primary-container shadow-lg shrink-0">
+<img class="w-full h-full object-cover" data-alt="A portrait of David Okafor, a focused senior developer in a sleek high-tech office. The lighting is moody and cinematic with deep shadows and soft violet edge-lighting. He has a thoughtful expression, suggesting leadership and technical depth, presented in an elite modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaLJigReGDNLIAJpViiM6I7MZvo964YX7lO8R_XGyex61I4SRoXSHHa6VFu6kG-2sUdlarc0xa78tlFbxPv3MJh43vKeT_i2hwwdwMBVGn92kKOyz9RHF-lYzlB1NcuE4kbO-OqfBgCRMFQJLL_29jrh9ML2n4ueqiDok9HBj4ybUxwUrBOR1L1m8Hs990qgpyZKuG3xybYiJQBNSzQ1m0rH3HZfy90zCMa87Brkxqd5DMDXcLccl1MVggM-oBjtj24XedVloJCFTs"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">David Okafor</h3>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider mt-0.5">Full Stack Lead</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-primary font-display-lg text-[28px] font-bold">92%</span>
+<span class="font-label-md text-label-md text-primary opacity-80">Match Score</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-4 border border-white/5 mb-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md text-primary uppercase">AI Insight</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                        Possesses a rare blend of TypeScript mastery and infrastructure-as-code proficiency. Strongly recommended for the core system transformation initiative.
+                    </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-grow bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg active:scale-95 transition-transform hover:shadow-lg hover:shadow-primary/20">View Full Profile</button>
+<button class="w-11 h-11 border border-outline-variant/30 flex items-center justify-center rounded-lg hover:bg-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+<!-- Candidate Card 5 -->
+<div class="glass-card rounded-xl p-6 group">
+<div class="flex items-start gap-4 mb-5">
+<div class="w-16 h-16 rounded-xl overflow-hidden border border-outline-variant/30 shrink-0">
+<img class="w-full h-full object-cover" data-alt="A portrait of Sophia Mueller, a technology director with a modern minimalist style. She is set against a dark background with subtle holographic light patterns. The image is professional and forward-thinking, utilizing a high-key focus on detail and texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1Vjkd4Djkq-jPvJEhL2tueCL9S1uwkiNCULbNq5iMGWB039FmD4OJWbGlkNhpU65XTUfDsh-PzKFIMXQJ8-4gXTUY613OZyIHKo70Ne8wkRl9g2fT71uWTZIxrc1cT69p11dvANWTSbiq_gF66SxawgrcJ1ILQVZMxToICqICK70orwiInPQsxXKKknfrRrLpfB2jtPmDxV3BoJMz4p1HeDysqG4H5w90s329jW7YPiFxmFyY_NaB2ubgP24l_1lsgcf4F4-sham2"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Sophia Mueller</h3>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider mt-0.5">VP of Product Engineering</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-secondary font-display-lg text-[28px] font-bold">82%</span>
+<span class="font-label-md text-label-md text-secondary opacity-80">Match Score</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-4 border border-white/5 mb-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md text-secondary uppercase">AI Insight</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm leading-relaxed">
+                        Exceptional leadership scores with specialized experience in scaling distributed engineering teams. Ideal for the upcoming regional expansion project.
+                    </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-grow bg-surface-variant text-on-surface font-label-md text-label-md py-2.5 rounded-lg active:scale-95 transition-transform hover:bg-primary-container hover:text-on-primary-container">View Full Profile</button>
+<button class="w-11 h-11 border border-outline-variant/30 flex items-center justify-center rounded-lg hover:bg-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+<!-- Candidate Card 6 (Bento-style expansion placeholder) -->
+<div class="border-2 border-dashed border-outline-variant/20 rounded-xl flex flex-col items-center justify-center p-8 bg-surface-container-low/30 hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-outline text-[32px]" data-icon="add">add</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-outline">Scan Database</h3>
+<p class="text-outline/60 font-body-sm text-body-sm text-center mt-2 max-w-[200px]">Unlock more high-match profiles using AI automated sourcing.</p>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex items-center justify-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 hover:bg-surface-variant transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary font-label-md flex items-center justify-center">1</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 text-on-surface-variant font-label-md flex items-center justify-center hover:bg-surface-variant">2</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 text-on-surface-variant font-label-md flex items-center justify-center hover:bg-surface-variant">3</button>
+<span class="w-10 h-10 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 text-on-surface-variant font-label-md flex items-center justify-center hover:bg-surface-variant">12</button>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navbar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 w-full rounded-t-xl z-50 bg-surface-container/80 backdrop-blur-2xl border-t border-white/10 shadow-[0_-8px_32px_rgba(0,0,0,0.4)] flex justify-around items-center pt-3 pb-safe px-4 h-16">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-[10px]">Candidates</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-[10px]">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="font-label-md text-[10px]">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-md text-[10px]">Chat</span>
+</a>
+</nav>
+<!-- Floating Action Button for AI Sourcing (Desktop Only) -->
+<div class="hidden md:block fixed bottom-8 right-8 z-50">
+<button class="group flex items-center gap-3 bg-gradient-to-r from-primary to-primary-container text-on-primary-container px-6 py-4 rounded-full shadow-[0_8px_32px_rgba(73,75,214,0.3)] hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-label-md text-label-md">Start AI Sourcing</span>
+</button>
+</div>
+<script>
+        // Simple interactive feedback
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

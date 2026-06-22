@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Candidate Detail - TalentCore AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .glow-indigo {
+            box-shadow: 0 0 20px rgba(73, 75, 214, 0.15);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #c0c1ff, #4cd7f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .radar-grid {
+            stroke: rgba(144, 143, 160, 0.2);
+            stroke-width: 1;
+            fill: none;
+        }
+        .radar-area-must {
+            fill: rgba(192, 193, 255, 0.2);
+            stroke: #c0c1ff;
+            stroke-width: 2;
+        }
+        .radar-area-nice {
+            fill: rgba(76, 215, 246, 0.1);
+            stroke: #4cd7f6;
+            stroke-width: 2;
+            stroke-dasharray: 4;
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#0b1326",
+                        "on-surface-variant": "#c7c4d7",
+                        "primary": "#c0c1ff",
+                        "secondary": "#ddb7ff",
+                        "tertiary": "#4cd7f6",
+                        "surface-container": "#171f33",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "surface-variant": "#2d3449"
+                    },
+                    "fontFamily": {
+                        "display": ["Outfit"],
+                        "body": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/20 flex justify-between items-center px-4 h-16 shadow-[0_0_20px_rgba(73,75,214,0.15)]">
+<button class="w-10 h-10 flex items-center justify-center rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<span class="font-display text-[20px] font-bold tracking-tight gradient-text">Candidate Profile</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full active:scale-95 transition-transform overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A high-end professional headshot of a corporate executive for a talent management platform. The individual has a confident expression, set against a blurred modern office background with cool blue and slate tones. The lighting is soft and cinematic, emphasizing a premium enterprise software aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4pZHBQZxTq6aJhkBEzAKANXcq4CZYh4JX-qSNZ7OSLhlWlWIpwpsF3_Vbx8annajeVysoJFdhsg1HZqwbyMUZU-6n-mEbr4gwFPqNb68vJ5h-oCrCSifoUU-4hz45pKcR1y_msAuezM9piBStq_aFo4RAq1VcQGOnArfxKAKQG43hIyKJoE11llSD0jIegPTAk9FFFbJB_9COxH1VHRnhUO075nmB2la0-jJ779Q01a6aJ2YpIAHwQEwmzpMlNzzBaDmPX4Y4QGUe"/>
+</button>
+</header>
+<main class="pt-20 pb-24 px-4 space-y-6">
+<!-- Section 1: Header Profile Card -->
+<section class="glass-card rounded-2xl p-5 flex flex-col items-center text-center">
+<div class="relative mb-4">
+<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-primary via-tertiary to-secondary">
+<img class="w-full h-full rounded-full object-cover border-4 border-surface" data-alt="A portrait of a male software architect in his late 30s, wearing a charcoal grey turtleneck. He has a thoughtful, intelligent look. The lighting is high-contrast with deep shadows and indigo highlights, matching a dark-themed futuristic HR dashboard. The background is a clean, dark slate color with subtle digital bokeh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABEINawKBgPn8Rx_1M7vt6-zUHpEjzG4v5F3usm9bvpIn52pnU28fY7pCBlJttC0zpdjtnwujWcn-V3aY5T72pC3QnsBd6HPqvTt8888D6boYWzQgntHdriJHyClDiSIZp5RLFgcZXmZiZPm93vc_XOzpJDQcYeGG0ciXOWEBXeXm0YdSna7kKwewT7PIf0CIuIJc8Oa2txhiP4Bq0Cli5U_7HkqmFiCfDk3K6M9BfGOS09ILJ7bq-07X6gtjX4OZy4DFZRPTGHoVP"/>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-on-primary-container rounded-full font-display text-[12px] font-bold shadow-lg">
+                    94% MATCH
+                </div>
+</div>
+<h1 class="font-display text-[28px] font-bold text-on-surface">Alex Strathmore</h1>
+<p class="text-on-surface-variant font-body text-sm mt-1">Principal Cloud Architect • London, UK</p>
+<div class="mt-4 flex gap-2">
+<div class="px-3 py-1.5 rounded-lg bg-surface-variant/50 border border-white/5 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">verified</span>
+<span class="text-[12px] font-semibold text-tertiary">Match Report Ready</span>
+</div>
+</div>
+</section>
+<!-- Section 2: Skill Breakdown (Radar Visual) -->
+<section class="glass-card rounded-2xl p-5">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-display text-lg font-semibold">Skill Alignment</h2>
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+</div>
+<div class="relative w-full aspect-square max-w-[280px] mx-auto mb-6">
+<!-- SVG Radar Chart Simulation -->
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 100">
+<!-- Grid -->
+<circle class="radar-grid" cx="50" cy="50" r="40"></circle>
+<circle class="radar-grid" cx="50" cy="50" r="30"></circle>
+<circle class="radar-grid" cx="50" cy="50" r="20"></circle>
+<line class="radar-grid" x1="50" x2="50" y1="10" y2="90"></line>
+<line class="radar-grid" x1="10" x2="90" y1="50" y2="50"></line>
+<!-- Labels -->
+<text class="fill-on-surface-variant text-[4px] font-bold" text-anchor="middle" x="50" y="5">SCALABILITY</text>
+<text class="fill-on-surface-variant text-[4px] font-bold" text-anchor="start" x="95" y="52">SECURITY</text>
+<text class="fill-on-surface-variant text-[4px] font-bold" text-anchor="middle" x="50" y="98">COST OPS</text>
+<text class="fill-on-surface-variant text-[4px] font-bold" text-anchor="end" x="5" y="52">LEADERSHIP</text>
+<!-- Must-Haves Area -->
+<polygon class="radar-area-must" points="50,15 80,50 50,85 20,50"></polygon>
+<!-- Nice-to-Haves Area -->
+<polygon class="radar-area-nice" points="50,25 70,50 50,75 30,50"></polygon>
+</svg>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<span class="text-xs text-on-surface-variant">Must-Haves Alignment</span>
+</div>
+<span class="text-xs font-bold text-primary">98%</span>
+</div>
+<div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[98%]"></div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-sm border border-tertiary border-dashed"></div>
+<span class="text-xs text-on-surface-variant">Nice-to-Haves Gap</span>
+</div>
+<span class="text-xs font-bold text-tertiary">72%</span>
+</div>
+<div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary/40 h-full w-[72%]"></div>
+</div>
+</div>
+</section>
+<!-- Section 3: Gap Analysis -->
+<section class="space-y-4">
+<h2 class="font-display text-lg font-semibold px-1">Gap Analysis</h2>
+<div class="bg-error-container/20 border border-error/20 rounded-2xl p-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div>
+<h3 class="text-on-error-container font-bold text-sm">Missing Critical Skill</h3>
+<p class="text-on-error-container/70 text-[13px] mt-1">Candidate lacks hands-on experience with <strong>Terraform Enterprise</strong> in a multi-region deployment. Recommend clarifying in Technical Stage 1.</p>
+</div>
+</div>
+<div class="bg-surface-variant/30 border border-white/5 rounded-2xl p-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">lightbulb</span>
+</div>
+<div>
+<h3 class="text-on-surface font-bold text-sm">Experience Nuance</h3>
+<p class="text-on-surface-variant text-[13px] mt-1">Has extensive AWS background but only 12 months of Azure. High pivot capability detected based on cloud-agnostic architecture history.</p>
+</div>
+</div>
+</section>
+<!-- Section 4: Tailored Interview Prep -->
+<section class="glass-card rounded-2xl p-5 overflow-hidden relative">
+<!-- Decorative Glow -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 blur-3xl"></div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<h2 class="font-display text-lg font-semibold">AI Interview Prep</h2>
+</div>
+<div class="space-y-4 relative z-10">
+<div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary/40 transition-colors group">
+<div class="flex justify-between mb-2">
+<span class="text-[10px] font-bold tracking-widest text-primary uppercase">Scenario Based</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary">content_copy</span>
+</div>
+<p class="text-[14px] leading-relaxed text-on-surface italic">"In your previous role at FinTech X, how did you handle the transition from monolithic architecture to microservices specifically regarding data consistency?"</p>
+</div>
+<div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary/40 transition-colors group">
+<div class="flex justify-between mb-2">
+<span class="text-[10px] font-bold tracking-widest text-secondary uppercase">Gap Deep-Dive</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-secondary">content_copy</span>
+</div>
+<p class="text-[14px] leading-relaxed text-on-surface italic">"While your AWS expertise is clear, walk us through how you would architect a similar high-availability solution using Azure-native tools for global load balancing."</p>
+</div>
+<div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary/40 transition-colors group">
+<div class="flex justify-between mb-2">
+<span class="text-[10px] font-bold tracking-widest text-tertiary uppercase">Culture &amp; Lead</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-tertiary">content_copy</span>
+</div>
+<p class="text-[14px] leading-relaxed text-on-surface italic">"As a Principal, you've managed senior devs. Describe a time you had to veto a popular architectural choice for the long-term benefit of the product's scale."</p>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-gradient-to-r from-primary to-secondary rounded-xl font-bold text-on-primary-container active:scale-[0.98] transition-transform">
+                Generate More Questions
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface-container/80 backdrop-blur-2xl border-t border-white/10 shadow-[0_-8px_32px_rgba(0,0,0,0.4)] flex justify-around items-center pt-3 pb-6 px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-semibold mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-[10px] font-semibold mt-1">Candidates</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-semibold mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="text-[10px] font-semibold mt-1">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-[10px] font-semibold mt-1">Chat</span>
+</a>
+</nav>
+<!-- Micro-interactions Script -->
+<script>
+        // Interactive Radar Animation Simulation
+        document.addEventListener('DOMContentLoaded', () => {
+            const polygons = document.querySelectorAll('polygon');
+            polygons.forEach(poly => {
+                poly.style.transition = 'all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                const originalPoints = poly.getAttribute('points');
+                poly.setAttribute('points', '50,50 50,50 50,50 50,50');
+                
+                setTimeout(() => {
+                    poly.setAttribute('points', originalPoints);
+                }, 300);
+            });
+            
+            // Ripple effect simulation for prep cards
+            const cards = document.querySelectorAll('.group');
+            cards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    const icon = this.querySelector('.material-symbols-outlined:last-child');
+                    icon.innerHTML = 'check_circle';
+                    setTimeout(() => {
+                        icon.innerHTML = 'content_copy';
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body></html>

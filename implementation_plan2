@@ -1,0 +1,39 @@
+# Frontend Navigation and Dynamic Candidates
+
+The user requested to fix the navigation for the "Candidates" and "Chat" buttons, remove the "Search" button, and dynamically display all uploaded candidate resumes on the Candidates page.
+
+## User Review Required
+
+Please review this plan. Is it acceptable to standardize the navigation bar across all pages to just **Dashboard**, **Candidates**, and **Chat**?
+
+## Proposed Changes
+
+### Backend
+
+#### [MODIFY] src/api.py
+- Add a new GET endpoint `/api/candidates` to expose the contents of `data/faiss_metadata.json`. This provides the frontend with a simple way to fetch all ingested candidate resumes.
+
+### Frontend
+
+#### [MODIFY] frontend/src/app/page.tsx
+- Update the `BottomNavBar` to only contain "Dashboard" (`href="/"`), "Candidates" (`href="/candidates"`), and "Chat" (`href="/chat"`).
+- Remove the "Search" navigation button.
+
+#### [MODIFY] frontend/src/app/chat/page.tsx
+- Add the standardized `BottomNavBar` component at the bottom of the page (if missing or incorrect) so that users can navigate away from the chat seamlessly.
+
+#### [MODIFY] frontend/src/app/candidates/page.tsx
+- Convert to a Client Component (`"use client";`) using `useEffect` to fetch the complete list of candidates from `http://localhost:8000/api/candidates`.
+- Replace the currently hardcoded candidate cards (Sarah Jenkins, Marcus Chen, etc.) with a dynamic `.map()` over the fetched resumes.
+- Update the Top and Bottom navigation bars to remove "Search" and "Jobs", and ensure "Chat" is available.
+
+#### [MODIFY] frontend/src/app/candidates/[id]/page.tsx
+- Update the bottom navigation bar to match the new standardized layout (Dashboard, Candidates, Chat).
+
+## Verification Plan
+
+### Manual Verification
+- Clicking "Candidates" from the dashboard will route to `/candidates`.
+- `/candidates` will list exactly the 16 resumes currently uploaded and ingested in the system.
+- Clicking "Chat" will navigate to the `/chat` route.
+- The "Search" button will no longer appear in the navigation bar.
